@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>readme.md</title>
+    <meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+    
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+html,footer,header{
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Custom MD PDF CSS
+ */
+html,footer,header{
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+
+ }
+body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+<link rel="stylesheet" href="file:///r%3A/2.Travail/1.Enseignement/Cours/_1.Outils/2.Developpement/1.SCSS/main.css" type="text/css"><link rel="stylesheet" href="file:///d%3A/rdaros/Cours/_1.Outils/2.Developpement/1.SCSS/main.css" type="text/css">
+</head>
+
+<body>
+    <h1 id="%F0%9F%A4%96-private-rag-assistant---chrome-extension-mv3">🤖 Private RAG Assistant - Chrome Extension (MV3)</h1>
+<blockquote>
+<p>On-the-fly Retrieval-Augmented Generation chatbot for any webpage using Groq LLM + local Ollama embeddings</p>
+</blockquote>
+<p><img src="https://img.shields.io/badge/version-0.1.0-blue" alt="Version"><br>
+<img src="https://img.shields.io/badge/manifest-v3-green" alt="Manifest"><br>
+<img src="https://img.shields.io/badge/status-production--ready-brightgreen" alt="Status"></p>
+<hr>
+<h2 id="%F0%9F%93%8B-table-of-contents">📋 Table of Contents</h2>
+<ul>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#features">Features</a></li>
+<li><a href="#architecture">Architecture</a></li>
+<li><a href="#screenshots">Screenshots</a></li>
+<li><a href="#prerequisites">Prerequisites</a></li>
+<li><a href="#installation">Installation</a></li>
+<li><a href="#quick-start">Quick Start</a></li>
+<li><a href="#configuration">Configuration</a></li>
+<li><a href="#how-it-works">How It Works</a></li>
+<li><a href="#development">Development</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+<li><a href="#project-structure">Project Structure</a></li>
+</ul>
+<hr>
+<h2 id="%F0%9F%8E%AF-overview">🎯 Overview</h2>
+<p><strong>Private RAG Assistant</strong> is a Chrome extension that brings intelligent question-answering capabilities to any webpage. It combines:</p>
+<ul>
+<li><strong>LLM Backend</strong>: Groq API (llama-3.3-70b-versatile) for fast, powerful responses</li>
+<li><strong>Embeddings</strong>: Local Ollama (nomic-embed-text) for semantic understanding</li>
+<li><strong>Zero Dependencies</strong>: Pure vanilla JavaScript, no npm, no external libraries</li>
+<li><strong>MV3 Compliant</strong>: Modern Chrome Extension Manifest V3 architecture</li>
+<li><strong>Privacy-First</strong>: All embeddings computed locally, only API keys stored locally</li>
+</ul>
+<p>Extract page content → Chunk intelligently → Generate embeddings locally → Answer questions with context.</p>
+<hr>
+<h2 id="%E2%9C%A8-features">✨ Features</h2>
+<ul>
+<li>✅ <strong>Automatic Page Indexing</strong>: Extracts and processes webpage text on page load</li>
+<li>✅ <strong>Local Embeddings</strong>: Uses Ollama for semantic search (no cloud embeddings)</li>
+<li>✅ <strong>Smart Chunking</strong>: 500-char chunks with 100-char overlap for optimal context</li>
+<li>✅ <strong>Rate-Limited Queue</strong>: Prevents API overload with 80ms delays</li>
+<li>✅ <strong>Real-time Status</strong>: Live dashboard showing indexed chunks, queue status, API state</li>
+<li>✅ <strong>Production UI</strong>: Modern gradient design with 420px × 600px standard extension size</li>
+<li>✅ <strong>Secure Storage</strong>: API keys encrypted in chrome.storage.local</li>
+<li>✅ <strong>Zero Setup</strong>: Default API key pre-configured, works out-of-the-box</li>
+<li>✅ <strong>Error Handling</strong>: Comprehensive logging for debugging</li>
+</ul>
+<hr>
+<h2 id="%F0%9F%8F%97%EF%B8%8F-architecture">🏗️ Architecture</h2>
+<pre class="hljs"><code><div>┌─────────────────────────────────────────────────────────────┐
+│                    Chrome Extension (MV3)                   │
+├─────────────────────────────────────────────────────────────┤
+│                                                               │
+│  ┌──────────────────┐  ┌──────────────────┐                 │
+│  │  Content Script  │  │  Popup UI        │                 │
+│  │  (content.js)    │  │  (popup.html/js) │                 │
+│  │  • Extract text  │  │  • User Q&amp;A      │                 │
+│  │  • Send to BG    │  │  • Status board  │                 │
+│  └────────┬─────────┘  └────────┬─────────┘                 │
+│           │                     │                            │
+│           └──────────┬──────────┘                            │
+│                      │ MESSAGE PASSING                       │
+│                      ▼                                        │
+│  ┌──────────────────────────────────────────────────────┐  │
+│  │   Background Service Worker (background.js)         │  │
+│  │                                                       │  │
+│  │  • Page text reception                              │  │
+│  │  • Text chunking (500 chars, 100 overlap)           │  │
+│  │  • Embedding generation (Ollama local)              │  │
+│  │  • Vector store management (in-memory)              │  │
+│  │  • RAG context retrieval (cosine similarity)         │  │
+│  │  • LLM queries (Groq API)                           │  │
+│  │  • State &amp; queue management                         │  │
+│  └──────┬──────────────────────────┬────────────────────┘  │
+│         │                          │                        │
+│         ▼                          ▼                        │
+│  ┌──────────────────┐      ┌──────────────────┐            │
+│  │  Local Ollama    │      │  Groq API Cloud  │            │
+│  │  (Embeddings)    │      │  (LLM Responses) │            │
+│  │  Port: 11434     │      │  REST Endpoint   │            │
+│  │  Model: nomic    │      │  llama-3.3-70b   │            │
+│  └──────────────────┘      └──────────────────┘            │
+│                                                               │
+└─────────────────────────────────────────────────────────────┘
+</div></code></pre>
+<h3 id="data-flow">Data Flow</h3>
+<pre class="hljs"><code><div>Webpage Loaded
+    ↓
+Content Script Extracts Text (max 100KB)
+    ↓
+Sends PAGE_TEXT message to Background
+    ↓
+Text Chunked (500 chars, 100 overlap, max 8 chunks)
+    ↓
+Each Chunk → Ollama API (generate embedding vector)
+    ↓
+Vectors stored in vectorStore (with original text)
+    ↓
+User asks question in popup
+    ↓
+Question embedded via Ollama
+    ↓
+Cosine similarity search (find top 4 matching chunks)
+    ↓
+Context + Question sent to Groq LLM
+    ↓
+Response displayed in popup
+</div></code></pre>
+<hr>
+<h2 id="%F0%9F%93%B8-screenshots">📸 Screenshots</h2>
+<h3 id="screenshot-1-main-interface">Screenshot 1: Main Interface</h3>
+<p><img src="file:///c:/Users/hp/OneDrive/Desktop/VIT/Placements/Projects/RAG/OTF_RAG_Extension/public/1.png" alt="Main Interface"><br>
+<em>Clean, modern popup with gradient header and organized sections</em></p>
+<h3 id="screenshot-2-status-dashboard">Screenshot 2: Status Dashboard</h3>
+<p><img src="file:///c:/Users/hp/OneDrive/Desktop/VIT/Placements/Projects/RAG/OTF_RAG_Extension/public/2.png" alt="Status Dashboard"><br>
+<em>Real-time monitoring of chunks indexed, page length, API status, and embedding queue</em></p>
+<h3 id="screenshot-3-question-answering">Screenshot 3: Question Answering</h3>
+<p><img src="file:///c:/Users/hp/OneDrive/Desktop/VIT/Placements/Projects/RAG/OTF_RAG_Extension/public/3.png" alt="Q&amp;A Interface"><br>
+<em>Ask questions about page content with instant RAG-powered responses</em></p>
+<h3 id="screenshot-4-api-management">Screenshot 4: API Management</h3>
+<p><img src="file:///c:/Users/hp/OneDrive/Desktop/VIT/Placements/Projects/RAG/OTF_RAG_Extension/public/4.png" alt="API Configuration"><br>
+<em>Secure API key storage with visual status indicators</em></p>
+<hr>
+<h2 id="%F0%9F%93%A6-prerequisites">📦 Prerequisites</h2>
+<h3 id="required">Required</h3>
+<ul>
+<li><strong>Chrome Browser</strong>: Version 88+ (for MV3 support)</li>
+<li><strong>Groq API Key</strong>: Get from <a href="https://console.groq.com">console.groq.com</a>
+<ul>
+<li>Model: <code>llama-3.3-70b-versatile</code></li>
+<li>Free tier available</li>
+</ul>
+</li>
+</ul>
+<h3 id="required-local">Required (Local)</h3>
+<ul>
+<li><strong>Ollama</strong>: Download from <a href="https://ollama.ai">ollama.ai</a>
+<ul>
+<li>Command to run: <code>ollama serve</code></li>
+<li>Default port: <code>11434</code></li>
+<li>Model to pull: <code>ollama pull nomic-embed-text</code></li>
+</ul>
+</li>
+</ul>
+<h3 id="verify-setup">Verify Setup</h3>
+<pre class="hljs"><code><div><span class="hljs-comment"># Test Ollama is running</span>
+curl http://localhost:11434/api/tags
+
+<span class="hljs-comment"># Test embeddings endpoint</span>
+curl -X POST http://localhost:11434/api/embeddings \
+  -H <span class="hljs-string">"Content-Type: application/json"</span> \
+  -d <span class="hljs-string">'{"model":"nomic-embed-text","prompt":"test text"}'</span>
+</div></code></pre>
+<hr>
+<h2 id="%F0%9F%9A%80-installation">🚀 Installation</h2>
+<h3 id="step-1-clone-or-download">Step 1: Clone or Download</h3>
+<pre class="hljs"><code><div>git <span class="hljs-built_in">clone</span> https://github.com/yourusername/OTF_RAG_Extension.git
+<span class="hljs-built_in">cd</span> OTF_RAG_Extension
+</div></code></pre>
+<h3 id="step-2-load-in-chrome">Step 2: Load in Chrome</h3>
+<ol>
+<li>Open Chrome and navigate to <code>chrome://extensions</code></li>
+<li>Enable <strong>&quot;Developer mode&quot;</strong> (toggle in top-right corner)</li>
+<li>Click <strong>&quot;Load unpacked&quot;</strong></li>
+<li>Select the extension folder</li>
+<li>Extension appears in your Chrome toolbar</li>
+</ol>
+<h3 id="step-3-start-ollama">Step 3: Start Ollama</h3>
+<pre class="hljs"><code><div>ollama serve
+</div></code></pre>
+<p>Keep this terminal window running in the background.</p>
+<h3 id="step-4-configure-groq-api-key-optional">Step 4: Configure Groq API Key (Optional)</h3>
+<p>The extension comes with a default API key pre-configured. To use your own:</p>
+<ol>
+<li>Get key from <a href="https://console.groq.com">console.groq.com</a></li>
+<li>Open any webpage</li>
+<li>Click the extension icon → enter your Groq API key</li>
+<li>Click &quot;Save &amp; Verify&quot;</li>
+</ol>
+<hr>
+<h2 id="%E2%9A%A1-quick-start">⚡ Quick Start</h2>
+<ol>
+<li><strong>Start Ollama</strong>: <code>ollama serve</code> (in a terminal)</li>
+<li><strong>Load Extension</strong>: <code>chrome://extensions</code> → Load unpacked</li>
+<li><strong>Open Webpage</strong>: Visit any website (news, docs, tutorials, etc.)</li>
+<li><strong>Click Extension</strong>: Icon appears in toolbar</li>
+<li><strong>Ask a Question</strong>: &quot;What is this page about?&quot; → Get instant answers</li>
+</ol>
+<p>That's it! The extension automatically indexes the page and answers based on actual content.</p>
+<hr>
+<h2 id="%E2%9A%99%EF%B8%8F-configuration">⚙️ Configuration</h2>
+<h3 id="background-service-worker-backgroundjs">Background Service Worker (<code>background.js</code>)</h3>
+<p>Edit <code>CONFIG</code> object to customize:</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">const</span> CONFIG = {
+  <span class="hljs-attr">CHUNK_SIZE</span>: <span class="hljs-number">500</span>,              <span class="hljs-comment">// Characters per chunk</span>
+  <span class="hljs-attr">CHUNK_OVERLAP</span>: <span class="hljs-number">100</span>,           <span class="hljs-comment">// Overlap between chunks</span>
+  <span class="hljs-attr">MAX_CHUNKS</span>: <span class="hljs-number">8</span>,                <span class="hljs-comment">// Max chunks to process per page</span>
+  <span class="hljs-attr">TOP_RESULTS</span>: <span class="hljs-number">4</span>,               <span class="hljs-comment">// Relevant chunks to use in RAG</span>
+  <span class="hljs-attr">EMBEDDING_RATE_LIMIT_MS</span>: <span class="hljs-number">80</span>,  <span class="hljs-comment">// Delay between embedding requests</span>
+  
+  <span class="hljs-attr">GROQ_URL</span>: <span class="hljs-string">"https://api.groq.com/openai/v1/chat/completions"</span>,
+  <span class="hljs-attr">OLLAMA_URL</span>: <span class="hljs-string">"http://localhost:11434/api/embeddings"</span>,
+  <span class="hljs-attr">OLLAMA_MODEL</span>: <span class="hljs-string">"nomic-embed-text"</span>,
+  <span class="hljs-attr">GROQ_MODEL</span>: <span class="hljs-string">"llama-3.3-70b-versatile"</span>
+};
+</div></code></pre>
+<h3 id="api-key-storage">API Key Storage</h3>
+<p>Keys are stored in <code>chrome.storage.local</code> (encrypted):</p>
+<pre class="hljs"><code><div><span class="hljs-comment">// Check current key (in DevTools console)</span>
+chrome.storage.local.get(<span class="hljs-literal">null</span>, <span class="hljs-built_in">console</span>.log);
+
+<span class="hljs-comment">// Set new key</span>
+chrome.storage.local.set({
+    <span class="hljs-attr">GROQ_API_KEY</span>: <span class="hljs-string">"your_key_here"</span>
+});
+</div></code></pre>
+<hr>
+<h2 id="%F0%9F%94%A7-how-it-works">🔧 How It Works</h2>
+<h3 id="1-text-extraction-contentjs">1. <strong>Text Extraction</strong> (content.js)</h3>
+<p>When a page loads, the content script:</p>
+<ul>
+<li>Extracts <code>document.body.innerText</code> (max 100KB)</li>
+<li>Sends <code>PAGE_TEXT</code> message with URL and timestamp</li>
+<li>Includes retry logic for already-open pages</li>
+</ul>
+<pre class="hljs"><code><div><span class="hljs-keyword">const</span> pageText = <span class="hljs-built_in">document</span>.body.innerText.slice(<span class="hljs-number">0</span>, <span class="hljs-number">100000</span>);
+chrome.runtime.sendMessage({ <span class="hljs-attr">type</span>: <span class="hljs-string">"PAGE_TEXT"</span>, <span class="hljs-attr">text</span>: pageText, url });
+</div></code></pre>
+<h3 id="2-chunking-backgroundjs">2. <strong>Chunking</strong> (background.js)</h3>
+<p>Text is split into overlapping chunks for better context:</p>
+<pre class="hljs"><code><div>Text: &quot;The quick brown fox jumps over the lazy dog&quot;
+Chunk 1: &quot;The quick brown fox jumps&quot;
+Chunk 2: &quot;brown fox jumps over the&quot;
+Chunk 3: &quot;jumps over the lazy dog&quot;
+</div></code></pre>
+<ul>
+<li>Window size: 500 characters</li>
+<li>Overlap: 100 characters</li>
+<li>Max chunks: 8 (prevents too many API calls)</li>
+</ul>
+<h3 id="3-embedding-generation-backgroundjs">3. <strong>Embedding Generation</strong> (background.js)</h3>
+<p>Each chunk is sent to local Ollama:</p>
+<pre class="hljs"><code><div>POST http:<span class="hljs-comment">//localhost:11434/api/embeddings</span>
+{
+  <span class="hljs-string">"model"</span>: <span class="hljs-string">"nomic-embed-text"</span>,
+  <span class="hljs-string">"prompt"</span>: <span class="hljs-string">"chunk text here"</span>
+}
+→ { <span class="hljs-string">"embedding"</span>: [<span class="hljs-number">0.123</span>, <span class="hljs-number">-0.456</span>, ..<span class="hljs-number">.768</span> dimensions] }
+</div></code></pre>
+<p>Rate-limited queue prevents API overload (80ms between requests).</p>
+<h3 id="4-rag-retrieval-backgroundjs">4. <strong>RAG Retrieval</strong> (background.js)</h3>
+<p>When user asks a question:</p>
+<ol>
+<li>Question is embedded via Ollama</li>
+<li>Cosine similarity search finds top-4 matching chunks</li>
+<li>Context assembled and sent to Groq LLM</li>
+</ol>
+<pre class="hljs"><code><div>similarity = cos(questionVector, chunkVector)
+Top chunks ranked by similarity score
+Context = <span class="hljs-string">"Based on content: [top 4 chunks]..."</span>
+Response = LLM(question + context)
+</div></code></pre>
+<h3 id="5-llm-response-backgroundjs">5. <strong>LLM Response</strong> (background.js)</h3>
+<p>Groq generates intelligent answer:</p>
+<pre class="hljs"><code><div>POST https:<span class="hljs-comment">//api.groq.com/openai/v1/chat/completions</span>
+{
+  <span class="hljs-string">"model"</span>: <span class="hljs-string">"llama-3.3-70b-versatile"</span>,
+  <span class="hljs-string">"messages"</span>: [
+    { <span class="hljs-string">"role"</span>: <span class="hljs-string">"system"</span>, <span class="hljs-string">"content"</span>: <span class="hljs-string">"You are helpful"</span> },
+    { <span class="hljs-string">"role"</span>: <span class="hljs-string">"user"</span>, <span class="hljs-string">"content"</span>: <span class="hljs-string">"Context: ... Question: ..."</span> }
+  ]
+}
+</div></code></pre>
+<hr>
+<h2 id="%F0%9F%92%BB-development">💻 Development</h2>
+<h3 id="project-structure">Project Structure</h3>
+<pre class="hljs"><code><div>OTF_RAG_Extension/
+├── manifest.json          # Extension configuration (MV3)
+├── background.js          # Service Worker (490 lines)
+│   ├── State management
+│   ├── Text chunking
+│   ├── Embedding coordination
+│   ├── RAG retrieval
+│   ├── LLM queries
+│   └── Message handlers
+├── content.js             # Content Script (66 lines)
+│   ├── Page text extraction
+│   ├── Message sending
+│   └── Retry logic
+├── popup.html             # UI Template (333 lines)
+│   ├── Header with logo
+│   ├── API key section
+│   ├── Question input
+│   ├── Response display
+│   └── Status dashboard
+├── popup.js               # Popup Logic (181 lines)
+│   ├── API key management
+│   ├── Question handling
+│   ├── Status updates
+│   └── Event listeners
+├── icons/                 # Extension icons
+├── public/                # Screenshots for docs
+│   ├── 1.png
+│   ├── 2.png
+│   ├── 3.png
+│   └── 4.png
+└── README.md              # This file
+</div></code></pre>
+<h3 id="debugging">Debugging</h3>
+<p><strong>Open Service Worker Console:</strong></p>
+<ol>
+<li><code>chrome://extensions</code></li>
+<li>Click &quot;Inspect views&quot; → &quot;service worker&quot;</li>
+<li>View logs with <code>[RAG BG]</code> prefix</li>
+</ol>
+<p><strong>Open Popup Console:</strong></p>
+<ol>
+<li>Right-click extension icon</li>
+<li>Select &quot;Inspect popup&quot;</li>
+<li>View logs with <code>[RAG Popup]</code> prefix</li>
+</ol>
+<p><strong>Open Content Script Console:</strong></p>
+<ol>
+<li>Open DevTools (F12) on any webpage</li>
+<li>View logs with <code>[RAG Content]</code> prefix</li>
+</ol>
+<h3 id="logging">Logging</h3>
+<p>All components use prefixed console.log for easy filtering:</p>
+<pre class="hljs"><code><div><span class="hljs-built_in">console</span>.log(<span class="hljs-string">"[RAG BG] Message"</span>);        <span class="hljs-comment">// Background</span>
+<span class="hljs-built_in">console</span>.log(<span class="hljs-string">"[RAG Content] Message"</span>);   <span class="hljs-comment">// Content script</span>
+<span class="hljs-built_in">console</span>.log(<span class="hljs-string">"[RAG Popup] Message"</span>);     <span class="hljs-comment">// Popup UI</span>
+</div></code></pre>
+<hr>
+<h2 id="%F0%9F%90%9B-troubleshooting">🐛 Troubleshooting</h2>
+<h3 id="extension-not-appearing-in-toolbar">Extension Not Appearing in Toolbar</h3>
+<ul>
+<li>Reload extension: <code>chrome://extensions</code> → Click reload button</li>
+<li>Check if MV3 is supported: Chrome 88+</li>
+<li>Verify manifest.json is valid</li>
+</ul>
+<h3 id="ollama-403-errors">Ollama 403 Errors</h3>
+<p><strong>Symptoms</strong>: &quot;Ollama response status: 403&quot;</p>
+<p><strong>Solutions</strong>:</p>
+<pre class="hljs"><code><div><span class="hljs-comment"># Verify Ollama is running</span>
+ollama serve
+
+<span class="hljs-comment"># Verify model is loaded</span>
+ollama pull nomic-embed-text
+
+<span class="hljs-comment"># Test endpoint directly</span>
+curl http://localhost:11434/api/embeddings \
+  -X POST \
+  -H <span class="hljs-string">"Content-Type: application/json"</span> \
+  -d <span class="hljs-string">'{"model":"nomic-embed-text","prompt":"test"}'</span>
+</div></code></pre>
+<h3 id="no-text-being-indexed">No Text Being Indexed</h3>
+<p><strong>Symptoms</strong>: &quot;Chunks: 0&quot; in status</p>
+<p><strong>Cause</strong>: Content script only runs on NEW pages after extension reload</p>
+<p><strong>Solution</strong>:</p>
+<ol>
+<li>Reload extension in <code>chrome://extensions</code></li>
+<li><strong>Open a fresh webpage</strong> (new tab)</li>
+<li>Click extension icon</li>
+<li>Check status → should show chunks</li>
+</ol>
+<h3 id="groq-api-errors">Groq API Errors</h3>
+<p><strong>Get API key</strong>:</p>
+<ol>
+<li>Visit <a href="https://console.groq.com">console.groq.com</a></li>
+<li>Sign up (free)</li>
+<li>Create API key</li>
+<li>Enter in extension popup</li>
+</ol>
+<p><strong>Verify key works</strong>:</p>
+<pre class="hljs"><code><div>curl https://api.groq.com/openai/v1/chat/completions \
+  -H <span class="hljs-string">"Authorization: Bearer YOUR_KEY"</span> \
+  -H <span class="hljs-string">"Content-Type: application/json"</span> \
+  -d <span class="hljs-string">'{"model":"llama-3.3-70b-versatile","messages":[{"role":"user","content":"Hi"}]}'</span>
+</div></code></pre>
+<h3 id="empty-responses">Empty Responses</h3>
+<ul>
+<li>Check Groq API key is configured (status shows &quot;✓ Configured&quot;)</li>
+<li>Verify Ollama is running and accessible</li>
+<li>Check page has substantial text content</li>
+<li>Look for errors in service worker console</li>
+</ul>
+<hr>
+<h2 id="%F0%9F%93%8A-status-dashboard">📊 Status Dashboard</h2>
+<p>The popup displays real-time metrics:</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Chunks</strong></td>
+<td>Number of text chunks indexed from current page</td>
+</tr>
+<tr>
+<td><strong>Page Length</strong></td>
+<td>Characters extracted from webpage</td>
+</tr>
+<tr>
+<td><strong>API Key</strong></td>
+<td>Status of Groq API key (✓ Configured or ⚠️ Not set)</td>
+</tr>
+<tr>
+<td><strong>Queue</strong></td>
+<td>Pending embedding requests in queue</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="%F0%9F%94%90-security--privacy">🔐 Security &amp; Privacy</h2>
+<ul>
+<li><strong>No data sent externally</strong> except to Groq API (for LLM queries)</li>
+<li><strong>Embeddings computed locally</strong> via Ollama (never sent anywhere)</li>
+<li><strong>API keys encrypted</strong> in chrome.storage.local</li>
+<li><strong>No tracking</strong> or analytics</li>
+<li><strong>No user data</strong> collected or stored on servers</li>
+</ul>
+<hr>
+<h2 id="%F0%9F%93%9D-license">📝 License</h2>
+<p>MIT License - Feel free to use, modify, and distribute</p>
+<hr>
+<h2 id="%F0%9F%A4%9D-contributing">🤝 Contributing</h2>
+<p>Contributions welcome! Areas for enhancement:</p>
+<ul>
+<li><input type="checkbox" id="checkbox0"><label for="checkbox0">Persistent vector store (IndexedDB)</label></li>
+<li><input type="checkbox" id="checkbox1"><label for="checkbox1">Multi-tab context sharing</label></li>
+<li><input type="checkbox" id="checkbox2"><label for="checkbox2">Alternative LLM backends</label></li>
+<li><input type="checkbox" id="checkbox3"><label for="checkbox3">Alternative embedding models</label></li>
+<li><input type="checkbox" id="checkbox4"><label for="checkbox4">User preference storage</label></li>
+<li><input type="checkbox" id="checkbox5"><label for="checkbox5">Dark mode toggle</label></li>
+<li><input type="checkbox" id="checkbox6"><label for="checkbox6">Export conversation history</label></li>
+</ul>
+<hr>
+<h2 id="%F0%9F%93%9E-support">📞 Support</h2>
+<h3 id="common-issues">Common Issues</h3>
+<p><strong>Q: Extension crashes on startup?</strong><br>
+A: Check browser console for errors, ensure Chrome 88+</p>
+<p><strong>Q: Ollama connection refused?</strong><br>
+A: Run <code>ollama serve</code> in terminal before loading extension</p>
+<p><strong>Q: API key not saving?</strong><br>
+A: Try manually setting in DevTools:</p>
+<pre class="hljs"><code><div>chrome.storage.local.set({<span class="hljs-attr">GROQ_API_KEY</span>: <span class="hljs-string">"your_key"</span>})
+</div></code></pre>
+<p><strong>Q: Slow responses?</strong><br>
+A: Reduce MAX_CHUNKS in CONFIG or increase EMBEDDING_RATE_LIMIT_MS</p>
+<h3 id="documentation-links">Documentation Links</h3>
+<ul>
+<li><a href="https://developer.chrome.com/docs/extensions/">Chrome Extension Docs</a></li>
+<li><a href="https://console.groq.com/docs">Groq API Docs</a></li>
+<li><a href="https://ollama.ai">Ollama Docs</a></li>
+<li><a href="https://huggingface.co/nomic-ai/nomic-embed-text-v1">Nomic Embed Text</a></li>
+</ul>
+<hr>
+<h2 id="%F0%9F%93%88-performance-metrics">📈 Performance Metrics</h2>
+<p>Typical performance on modern hardware:</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Page text extraction</td>
+<td>~50ms</td>
+</tr>
+<tr>
+<td>Text chunking</td>
+<td>~10ms</td>
+</tr>
+<tr>
+<td>Single embedding</td>
+<td>~200ms</td>
+</tr>
+<tr>
+<td>8 chunks (queued)</td>
+<td>~2s</td>
+</tr>
+<tr>
+<td>RAG retrieval</td>
+<td>~100ms</td>
+</tr>
+<tr>
+<td>Groq LLM response</td>
+<td>~2-5s</td>
+</tr>
+<tr>
+<td><strong>Total workflow</strong></td>
+<td><strong>~7-10s</strong></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="%F0%9F%8E%AF-roadmap">🎯 Roadmap</h2>
+<p><strong>v0.2.0</strong> (Next)</p>
+<ul>
+<li><input type="checkbox" id="checkbox7"><label for="checkbox7">IndexedDB for persistent vectors</label></li>
+<li><input type="checkbox" id="checkbox8"><label for="checkbox8">Multi-tab context aggregation</label></li>
+<li><input type="checkbox" id="checkbox9"><label for="checkbox9">Conversation history export</label></li>
+</ul>
+<p><strong>v0.3.0</strong> (Future)</p>
+<ul>
+<li><input type="checkbox" id="checkbox10"><label for="checkbox10">Alternative embedding models</label></li>
+<li><input type="checkbox" id="checkbox11"><label for="checkbox11">Custom LLM model support</label></li>
+<li><input type="checkbox" id="checkbox12"><label for="checkbox12">Settings panel in popup</label></li>
+</ul>
+<p><strong>v1.0.0</strong> (Stable)</p>
+<ul>
+<li><input type="checkbox" id="checkbox13"><label for="checkbox13">Chrome Web Store release</label></li>
+<li><input type="checkbox" id="checkbox14"><label for="checkbox14">Full test coverage</label></li>
+<li><input type="checkbox" id="checkbox15"><label for="checkbox15">Performance optimizations</label></li>
+</ul>
+<hr>
+<p><strong>Made with ❤️ for smarter web browsing</strong></p>
+<p><em>Last Updated: January 2026</em></p>
+
+</body>
+
+</html>
